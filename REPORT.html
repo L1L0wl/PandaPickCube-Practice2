@@ -1,0 +1,233 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Практика 2. Как награда меняет действия робота</title><style>
+:root{--ink:#152f45;--soft:#51697a;--link:#006b65;--bg:#f4f7f7;--edge:#d3e0e2;--green:#98eed3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.58 'Segoe UI',Arial,sans-serif}
+header{background:#102b40;color:#eaf5f5}nav,main,footer{margin:auto;width:min(1140px,94vw)}
+nav,footer{display:flex;justify-content:space-between;gap:12px 20px;align-items:center;flex-wrap:wrap;padding:20px 0}
+nav strong{font:700 14px/1.4 Consolas,monospace;letter-spacing:.1em}
+nav a{color:var(--green);font-size:15px}nav span{display:flex;gap:12px 24px;flex-wrap:wrap}
+main{background:white;border-radius:0 0 14px 14px;padding:clamp(16px,4.2vw,56px)}
+h1,h2,h3{line-height:1.15;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(36px,5.1vw,60px);margin:0 0 22px;max-width:910px}h2{font-size:clamp(26px,3.4vw,39px);margin:52px 0 21px;border-top:2px solid var(--ink);padding-top:22px}
+h3{font-size:25px;margin:36px 0 14px}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.18em;overflow-wrap:anywhere}
+a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible{outline:3px solid #ed8f42;outline-offset:3px}
+p,li{max-width:875px;overflow-wrap:anywhere}p{margin:0 0 16px}li{margin-bottom:10px;padding-left:4px}
+h1+p{color:var(--soft);font-size:16px}h1+p+p{font-size:20px;max-width:960px}
+ol,ul{padding-left:26px}ol li::marker{color:var(--link);font-weight:700}blockquote{max-width:880px;padding:22px 25px;margin:20px 0;background:#e7f7f2;border-left:5px solid #03796e}
+blockquote p{margin:0}code{font: .9em/1.4 Consolas,monospace;background:#eef3f6;padding:2px 4px;border-radius:4px;overflow-wrap:anywhere}
+img,video{display:block;width:100%;height:auto;margin:18px 0;border-radius:9px}p:has(img){max-width:100%}
+video{background:#102b40}section{margin:26px 0;background:#102b40;color:white;padding:20px;border-radius:12px}
+section video{margin:0 auto 12px;max-height:76vh}section p{color:#d0e7e7;margin:0;font-size:15px}
+aside{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 15px}
+button{cursor:pointer;background:transparent;border:1px solid #96b9bd;color:white;font:600 15px/1.4 'Segoe UI',Arial,sans-serif;padding:8px 13px;border-radius:7px}
+button[aria-pressed=true],button:hover{color:#082c37;background:var(--green);border-color:var(--green)}
+.tablebox{margin:25px 0;border-radius:9px;border:1px solid var(--edge);overflow:auto}
+table{font:15px/1.45 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums;border-collapse:collapse;width:100%}
+th,td{padding:12px 11px}thead{background:#15354f;color:white;text-align:left}td{vertical-align:middle}td code{display:inline-block;white-space:normal;overflow-wrap:anywhere}
+td:first-child,td[style*="right"]{white-space:nowrap}tr+tr{border-top:1px solid var(--edge)}
+tbody tr:nth-child(even){background:#f2f7f7}tbody tr:hover{background:#e6f6f1}
+footer{color:var(--soft);font-size:14px}footer a{color:var(--link)}
+@media(max-width:740px){body{font-size:16px}section{padding:9px}button{padding:6px 10px;font-size:14px}main,footer,nav{width:96vw}nav,footer{padding:15px 12px}th,td{padding:9px}table{font-size:14px}}
+@media print{body,main{background:white;font-size:10pt}main{width:100%;padding:0}header,footer,section{display:none}.tablebox{overflow:visible}th,td{padding:5px}td:first-child{white-space:normal}table{font-size:8pt}thead{color:black;background:#fff}tr,img{break-inside:avoid}h1,h2,h3{break-after:avoid}h2{margin-top:18pt}h1{font-size:26pt}}
+</style></head><body id="top">
+<header><nav><strong>PHYSICAL AI / ПРАКТИКА 2</strong><span><a href="Practice_2_PandaPickCube.xlsx">Таблица Excel</a><a href="REPRODUCE.md">Запуск</a><a href="README.md">Markdown</a></span></nav></header>
+<main><h1 id="когда-большая-награда-мешает-перенести-куб">Когда большая награда мешает перенести куб</h1>
+<p><strong>Практика 2. Архитектура решений</strong><br />
+Physical AI, спринт 3<br />
+Молотков С.П.</p>
+<p><strong>Базовая модель выполнила 10 переносов из 10.</strong> У модели с самой высокой наградой при обучении результат 0/10. При увеличении веса близости к начальной позе с 0,3 до 30 робот почти перестаёт двигаться. Чтобы понять, чему научилась политика, я сравнил пять запусков PPO на одних и тех же десяти стартах PandaPickCube.</p>
+<p><a href="PLAN.md">План до запуска</a> · <a href="Practice_2_PandaPickCube.xlsx">Таблица параметров и 50 эпизодов</a> · <a href="REPRODUCE.md">Как повторить эксперименты</a> · <a href="results/baseline/episodes.mp4">Видео базовой модели</a> · <a href="results/qpos_strong/episodes.mp4">Видео модели с весом позы 30</a></p>
+<section aria-label="Видеозаписи экспериментов"><aside><button type="button" data-src="figures/seed45.mp4" data-label="Пять моделей на четвёртом старте. Движение замедлено втрое. Успех засчитывается при ошибке меньше 5 см." aria-pressed="true">Старт 45</button><button type="button" data-src="results/baseline/episodes.mp4" data-label="Базовая. Успешных переносов 10/10. Старты 42–51 воспроизводятся в порядке проверки." aria-pressed="false">Базовая</button><button type="button" data-src="results/max_iters_500/episodes.mp4" data-label="500 итераций. Успешных переносов 8/10. Старты 42–51 воспроизводятся в порядке проверки." aria-pressed="false">500 итераций</button><button type="button" data-src="results/box_target_strong/episodes.mp4" data-label="Вес цели 40. Успешных переносов 8/10. Старты 42–51 воспроизводятся в порядке проверки." aria-pressed="false">Вес цели 40</button><button type="button" data-src="results/qpos_strong/episodes.mp4" data-label="Вес позы 30. Успешных переносов 0/10. Старты 42–51 воспроизводятся в порядке проверки." aria-pressed="false">Вес позы 30</button><button type="button" data-src="results/box_target_4/episodes.mp4" data-label="Вес цели 4. Успешных переносов 9/10. Старты 42–51 воспроизводятся в порядке проверки." aria-pressed="false">Вес цели 4</button></aside><video id="movie" src="figures/seed45.mp4" aria-describedby="caption" poster="figures/seed45.png" controls playsinline muted preload="none"></video><p id="caption" role="status">Пять моделей на четвёртом старте. Движение замедлено втрое. Успех засчитывается при ошибке меньше 5 см.</p></section>
+<p><img alt="Сопоставление финальной средней награды и числа успехов" src="figures/metrics.png" /></p>
+<h2 id="как-измерялся-успех">Как измерялся успех</h2>
+<p>Рука Franka Panda должна подвести зелёный куб к полупрозрачной мишени. Для каждого запуска проверен последний сохранённый чекпоинт. Инференс проходит на исходной сцене со стартами 42–51, без шума наблюдений и ручной перестановки куба. Один эпизод длится до 150 действий.</p>
+<ul>
+<li><strong>Успех</strong> засчитывается, когда в конце эпизода евклидово расстояние в трёх измерениях между центром куба и целью строго меньше 0,05 м. Доля успехов (SR) вычисляется по десяти эпизодам. Разность в один успех соответствует 10 процентным пунктам.</li>
+<li><strong>Подъём</strong> засчитывается, если центр куба хотя бы раз оказался выше 0,20 м. Куб можно поднять, но не довести до цели.</li>
+<li><strong>Награда при обучении</strong> — последняя точка <code>Train/mean_reward</code> в TensorBoard. В установленном RSL-RL журнал усредняет накопленную награду по последним 100 завершённым эпизодам в буфере. Модели с разными весами получают разные баллы за одно и то же движение.</li>
+<li><strong>Время</strong> взято из заключительной строки <code>train.py</code> в секундах. Оценка и запись видео в него не входят.</li>
+</ul>
+<p>В обучении менялся один параметр за раз. Во всех пяти случаях использованы 4 096 параллельных сред CUDA, 40 переходов на среду за итерацию, начальный шаг PPO 0,001 и одинаковые размеры скрытых слоёв 512, 256 и 128. В <code>inference.py</code> каждый раз создаётся среда со штатными весами. Поле <code>reward</code> в журнале проверки описывает один эпизод с этой функцией награды. В сводной таблице указана именно награда при обучении.</p>
+<h2 id="где-заданы-параметры">Где заданы параметры</h2>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Файл и способ доступа</th>
+<th>Имя ключа или флага</th>
+<th style="text-align: right;">По умолчанию</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>num_envs</code></td>
+<td><code>train.py</code> вызывает <code>default_num_envs</code> из <code>device_utils.py</code></td>
+<td><code>--num_envs</code></td>
+<td style="text-align: right;">4 096 на CUDA, 64 на CPU и MPS</td>
+</tr>
+<tr>
+<td><code>learning_rate</code></td>
+<td><code>config.py</code> получает конфигурацию PPO через <code>manipulation_params.rsl_rl_config</code></td>
+<td><code>algorithm.learning_rate</code></td>
+<td style="text-align: right;">0,001</td>
+</tr>
+<tr>
+<td><code>max_iters</code></td>
+<td><code>train.py</code>, аргумент функции <code>parse_args</code></td>
+<td><code>--max_iters</code></td>
+<td style="text-align: right;">1 001</td>
+</tr>
+<tr>
+<td><code>gripper_box</code></td>
+<td><code>pick.py</code> в Playground, переопределение в <code>train.py</code> перед <code>registry.load</code></td>
+<td><code>env_cfg.reward_config.scales.gripper_box</code></td>
+<td style="text-align: right;">4,0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Число сред определяет масштаб параллельного сбора опыта. Число итераций задаёт длительность обучения. Начальный шаг относится к обновлению весов PPO и затем адаптируется. Компонент <code>gripper_box</code> поощряет близость захвата к кубу. Настройки сверены с учебными скриптами и установленной версией Playground 0.1.0.</p>
+<h2 id="сравнение-запусков">Сравнение запусков</h2>
+<p>В двух таблицах строки идут в одном порядке. Первые четыре составляют заданное сравнение, пятая относится к самостоятельному опыту. Веса переопределялись в изолированных копиях <code>train.py</code> до создания среды. Исходные значения остальных параметров сохранялись.</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>Эксперимент</th>
+<th>Изменение в коде</th>
+<th>Команда запуска</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>baseline</td>
+<td>—</td>
+<td><code>python3 train.py --exp_name baseline</code></td>
+</tr>
+<tr>
+<td>max_iters_500</td>
+<td>—</td>
+<td><code>python3 train.py --max_iters 500 --exp_name max_iters_500</code></td>
+</tr>
+<tr>
+<td>box_target_strong</td>
+<td><code>env_cfg.reward_config.scales.box_target = 40.0</code></td>
+<td><code>python3 train.py --exp_name box_target_strong</code></td>
+</tr>
+<tr>
+<td>qpos_strong</td>
+<td><code>env_cfg.reward_config.scales.robot_target_qpos = 30.0</code></td>
+<td><code>python3 train.py --exp_name qpos_strong</code></td>
+</tr>
+<tr>
+<td>box_target_4</td>
+<td><code>env_cfg.reward_config.scales.box_target = 4.0</code></td>
+<td><code>python3 train.py --exp_name box_target_4</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Положительная разность означает рост относительно baseline. Названия моделей ведут к журналам обучения, значения SR — к итогам по каждому старту. Последний столбец содержит ссылки на полные видео.</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>Эксперимент</th>
+<th style="text-align: right;">mean_reward</th>
+<th style="text-align: right;">Δ награды</th>
+<th style="text-align: right;">SR</th>
+<th style="text-align: right;">Δ SR, п. п.</th>
+<th style="text-align: right;">Подъёмы</th>
+<th style="text-align: right;">Время, с</th>
+<th>Поведение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="results/baseline/training.json">baseline</a></td>
+<td style="text-align: right;">1 425,47</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><a href="results/baseline/evaluation.json">10/10</a></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">10/10</td>
+<td style="text-align: right;">6 079</td>
+<td><a href="results/baseline/episodes.mp4">Рука поднимает куб и удерживает его у цели</a></td>
+</tr>
+<tr>
+<td><a href="results/max_iters_500/training.json">max_iters_500</a></td>
+<td style="text-align: right;">1 269,82</td>
+<td style="text-align: right;">−155,65</td>
+<td style="text-align: right;"><a href="results/max_iters_500/evaluation.json">8/10</a></td>
+<td style="text-align: right;">−20</td>
+<td style="text-align: right;">10/10</td>
+<td style="text-align: right;">3 077</td>
+<td><a href="results/max_iters_500/episodes.mp4">Два переноса заканчиваются за границей допуска</a></td>
+</tr>
+<tr>
+<td><a href="results/box_target_strong/training.json">box_target_strong</a></td>
+<td style="text-align: right;">3 836,11</td>
+<td style="text-align: right;">+2 410,64</td>
+<td style="text-align: right;"><a href="results/box_target_strong/evaluation.json">8/10</a></td>
+<td style="text-align: right;">−20</td>
+<td style="text-align: right;">9/10</td>
+<td style="text-align: right;">6 194</td>
+<td><a href="results/box_target_strong/episodes.mp4">Один сдвиг без подъёма и один промах после захвата</a></td>
+</tr>
+<tr>
+<td><a href="results/qpos_strong/training.json">qpos_strong</a></td>
+<td style="text-align: right;">4 532,98</td>
+<td style="text-align: right;">+3 107,51</td>
+<td style="text-align: right;"><a href="results/qpos_strong/evaluation.json">0/10</a></td>
+<td style="text-align: right;">−100</td>
+<td style="text-align: right;">0/10</td>
+<td style="text-align: right;">4 683</td>
+<td><a href="results/qpos_strong/episodes.mp4">Рука остаётся возле начальной позы</a></td>
+</tr>
+<tr>
+<td><a href="results/box_target_4/training.json">box_target_4</a></td>
+<td style="text-align: right;">970,99</td>
+<td style="text-align: right;">−454,48</td>
+<td style="text-align: right;"><a href="results/box_target_4/evaluation.json">9/10</a></td>
+<td style="text-align: right;">−10</td>
+<td style="text-align: right;">10/10</td>
+<td style="text-align: right;">5 656</td>
+<td><a href="results/box_target_4/episodes.mp4">На одном старте куб остался чуть за пределом 5 см</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="масштаб-обучения">Масштаб обучения</h3>
+<p>При 500 итерациях агент получил 81 920 000 переходов вместо 164 003 840. Сокращение времени составило 3 002 с, или 49,4%. Ожидалось, что подход к кубу будет освоен раньше точной доводки. Модель действительно подняла куб во всех десяти случаях, а на стартах 45 и 49 остановилась в 10,7 и 8,9 см от цели.</p>
+<p><img alt="Сравнение исходных кривых TensorBoard и скользящих средних" src="figures/scale.png" /></p>
+<p>На графике номера итераций начинаются с нуля. После 500 итераций, на шаге 499, средняя награда была близкой в обоих запусках. Короткий опыт достиг 1 269,82, базовый в тот же момент — 1 256,94. В среднем за последние 20 точек различие ещё меньше, 1 268,4 против 1 265,9. Обучение baseline продолжалось, и к итерации 1000 награда достигла 1 425,47. Две линии принадлежат независимым запускам.</p>
+<h3 id="вес-основной-награды">Вес основной награды</h3>
+<p>В <code>box_target_strong</code> вес приближения куба к мишени увеличен в пять раз. Этот компонент включается, когда захват хотя бы раз подошёл к кубу ближе 12 мм. Он плавно учитывает расстояние до цели и ошибку ориентации. Ожидался рост накопленных баллов. Из-за плавной шкалы даже подведение куба на 6,3 см приносит часть награды, хотя формальный предел 5 см ещё не выполнен.</p>
+<p>На <a href="results/box_target_strong/motion.json">старте 43</a> рука сдвинула куб по поверхности без подъёма, и итоговая ошибка достигла 49,6 см. На старте 45 захват состоялся, но робот не довёл куб до нужной точки. Одинаковый итог 8/10 у короткого опыта и у опыта с большим весом цели скрывает разные причины ошибок.</p>
+<h3 id="вес-вспомогательной-награды">Вес вспомогательной награды</h3>
+<p>В <code>qpos_strong</code> коэффициент близости суставов к начальной позе вырос в 100 раз. Значение этой компоненты близко к единице у неподвижной руки. За 150 шагов только за неё можно набрать до 4 500 баллов. В <a href="results/qpos_strong/training.txt">последней записи обучения</a> среднее значение компоненты позы равно 0,9947, а компоненты цели — 0,0000. Удержание позы оказалось выгодным даже без контакта с кубом. Проверка дала ноль подъёмов и ноль успехов.</p>
+<h3 id="вывод-по-четырём-обязательным-запускам">Вывод по четырём обязательным запускам</h3>
+<p>Сильнее всего результат изменило увеличение веса исходной позы, которое добавило 3 107,51 балла и лишило модель всех десяти успехов. Увеличение длительности обучения с 500 до 1 001 итерации сопровождалось ростом обеих метрик. Усиление основной награды дало больше баллов за приближение к мишени, но два эпизода остались неуспешными. При усилении вспомогательного компонента робот научился сохранять положение руки, не перенося куб. Если выбирать политику для переноса по SR на этих стартах, лучший вариант — baseline, а ранжирование по награде поставило бы первым <code>qpos_strong</code>.</p>
+<h2 id="самостоятельный-эксперимент-с-весом-цели-4">Самостоятельный эксперимент с весом цели 4</h2>
+<p><strong>Гипотеза до запуска.</strong> Если вдвое уменьшить <code>box_target</code> с 8 до 4, то финальная средняя награда снизится. Ожидалось снижение SR минимум на один успех из десяти. Вес приближения руки к кубу остаётся равным 4. У агента сохраняется стимул к захвату, но уменьшается дополнительный выигрыш от точной доводки. <a href="PLAN.md">Первоначальная формулировка</a> и её <a href="results/plan_created.txt">контрольная сумма</a> сохранены до первого обучения.</p>
+<p><strong>Условия.</strong> Изменена только строка <code>env_cfg.reward_config.scales.box_target = 4.0</code>. Первая попытка остановилась после итерации с индексом 192. RSL-RL обнаружил неопределённое значение награды <code>NaN</code> и <a href="checks/box_target_4_nan.txt">завершил обучение</a>. Причина сбоя не установлена. Промежуточную политику не включал в итоговое сравнение. Повтор выполнен с начала при той же конфигурации и с включённой проверкой численных ошибок.</p>
+<p><strong>Результат.</strong> Завершённый запуск дал 970,99 против 1 425,47 у baseline. Куб поднят 10 раз из 10. Успешных переносов 9/10 против 10/10. На <a href="results/box_target_4/motion.json">старте 45</a> центр куба оказался в 5,25 см от цели. До границы допуска не хватило примерно 2,5 мм.</p>
+<p><strong>Вывод.</strong> Оба ожидаемых направления изменения совпали с результатом этой серии. Снижение баллов отчасти заложено в самой формуле награды. Частота подъёма сохранилась, а единственная потеря успеха связана с точностью конечного положения. Один пограничный эпизод на десяти стартах не позволяет утверждать, что снижение SR воспроизведётся при новом обучении.</p>
+<h2 id="один-старт-для-пяти-моделей">Один старт для пяти моделей</h2>
+<p><a href="figures/seed45.mp4">Смотреть синхронный повтор, 12 секунд</a></p>
+
+<p>Для показа выбран четвёртый эпизод, seed 45. Только базовая политика здесь довела куб до цели в пределах 5 см. Числа над окнами относятся к концу эпизода. Записи синхронизированы, движение замедлено втрое, в конце оставлен стоп-кадр. Этот старт специально выбран для разбора различий. При расчёте SR учтены все десять стартов.</p>
+<p><img alt="Итоговая ошибка каждого переноса на десяти стартах" src="figures/distance.png" /></p>
+<p>Цвет определяется до округления. На графике показано расстояние в сантиметрах по повторной траектории. Штатный журнал выводит расстояние в метрах с тремя знаками после запятой, поэтому в таблице по эпизодам значение 5,25 см отображается как 0,053 м.</p>
+<h2 id="проверка-и-ограничения">Проверка и ограничения</h2>
+<ul>
+<li>На каждую конфигурацию приходится одно завершённое обучение и десять эпизодов со штатным критерием успеха. Прерванная при паузе попытка обучения на 500 итераций сохранена отдельно. В таблицу вошёл полный непрерывный запуск. Время прерванных попыток в ней не учитывается.</li>
+<li>Все 50 эпизодов повторены с сохранёнными весами. Совпали начальные положения между моделями, признаки успеха и подъёма, а также награда и ошибка с точностью журнала. Повторы служат проверкой и не увеличивают число наблюдений. <a href="checks/verification.txt">Протокол проверки</a>.</li>
+<li>В исходном проекте <a href="checks/course_tests.txt">прошли восемь тестов</a>. Среди предупреждений JAX есть сообщение о переполнении при преобразовании типа. Оно встречалось и в завершённых запусках. Его связь с остановкой при <code>NaN</code> не установлена.</li>
+<li>При обучении семя симулятора равно 1. Учебный скрипт не фиксирует отдельно начальные веса PyTorch, поэтому при новом запуске возможна другая траектория обучения. Для проверки устойчивости результата нужны дополнительные обучения и новые стартовые положения.</li>
+</ul>
+<h2 id="материалы">Материалы</h2>
+<p><a href="REPRODUCE.md">Инструкции по запуску</a> · <a href="series.py">Сценарий экспериментов</a> · <a href="SHA256SUMS">Контрольные суммы файлов</a></p>
+<p>В каталоге <a href="results/">results</a> для каждой модели сохранены настройки, логи обучения и оценки, точки графика, события TensorBoard, запись десяти эпизодов и <a href="motion.py">данные повторов</a>. В <a href="checkpoints/">checkpoints</a> лежат последние, заранее определённые веса. Для проверки без повторного обучения доступны <a href="verify.py">скрипт сверки</a> и <a href="REPORT.html">локальная HTML-версия отчёта</a>. Для просмотра в браузере скачайте и распакуйте весь репозиторий.</p></main><footer><span>Архитектура решений / PandaPickCube</span><a href="#top">К началу ↑</a></footer><script>
+const movie=document.getElementById('movie'), description=document.getElementById('caption');
+const controls=document.querySelectorAll('button[data-src]');
+for(const b of controls)b.addEventListener('click',()=>{
+ for(const x of controls)x.setAttribute('aria-pressed',String(x===b));
+ movie.removeAttribute('poster'); movie.src=b.dataset.src;description.textContent=b.dataset.label;
+ movie.play().catch(()=>{description.textContent+=' Нажмите ▶ на видеозаписи.'});
+});
+</script></body></html>

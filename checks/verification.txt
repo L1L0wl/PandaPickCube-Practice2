@@ -1,0 +1,6 @@
+baseline             998 points    1425.47  6079 s   10/10 successes   10/10 lifts   760 frames
+max_iters_500        498 points    1269.82  3077 s   8/10 successes   10/10 lifts   760 frames
+box_target_strong    999 points    3836.11  6194 s   8/10 successes   9/10 lifts   760 frames
+qpos_strong          998 points    4532.98  4683 s   0/10 successes   0/10 lifts   760 frames
+box_target_4         999 points     970.99  5656 s   9/10 successes   10/10 lifts   760 frames
+All 5 runs, 50 evaluation episodes and 50 replays checked.
