@@ -1,0 +1,13 @@
+{
+  "name": "box_target_4",
+  "command": "python3 train.py --exp_name box_target_4",
+  "patch": "env_cfg.reward_config.scales.box_target = 4.0",
+  "started": "2026-12-22T17:08:56+03:00",
+  "finished": "2026-12-22T18:43:41+03:00",
+  "last_iteration": 1000,
+  "mean_reward": 970.9930419921875,
+  "seconds": 5656,
+  "checkpoint": "logs/box_target_4/model_1000.pt",
+  "checkpoint_sha256": "2af472b439c5676b5acf3e2464ae8410d7dc822478aea4d1449737d69b59f2fb",
+  "train_sha256": "ac6831b8387f8ea837fd040f92911e92404f21d0494471d515a9317b065e7397"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "max_iters_500",
+  "command": "python3 train.py --max_iters 500 --exp_name max_iters_500",
+  "patch": "",
+  "started": "2026-12-22T12:36:06+03:00",
+  "finished": "2026-12-22T13:27:43+03:00",
+  "last_iteration": 499,
+  "mean_reward": 1269.8197021484375,
+  "seconds": 3077,
+  "checkpoint": "logs/max_iters_500/model_499.pt",
+  "checkpoint_sha256": "1d57c93b6de85e2ea974c17b00a36922eafee632363c79028a3e866db9df6ac4",
+  "train_sha256": "d131ea352507403e2eb33cd0d630ee597b899fca6686d9b0e12ee4b5bae78205"
+}

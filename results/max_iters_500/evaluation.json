@@ -1,0 +1,87 @@
+{
+  "command": "python3 inference.py --checkpoint logs/max_iters_500/model_499.pt --episodes 10 --record episodes.mp4",
+  "successes": 8,
+  "lifts": 10,
+  "episodes": [
+    {
+      "episode": 1,
+      "seed": 42,
+      "reward": 1339.61,
+      "lifted": true,
+      "success": true,
+      "distance_rounded_m": 0.043
+    },
+    {
+      "episode": 2,
+      "seed": 43,
+      "reward": 1509.64,
+      "lifted": true,
+      "success": true,
+      "distance_rounded_m": 0.012
+    },
+    {
+      "episode": 3,
+      "seed": 44,
+      "reward": 1476.51,
+      "lifted": true,
+      "success": true,
+      "distance_rounded_m": 0.011
+    },
+    {
+      "episode": 4,
+      "seed": 45,
+      "reward": 1129.43,
+      "lifted": true,
+      "success": false,
+      "distance_rounded_m": 0.107
+    },
+    {
+      "episode": 5,
+      "seed": 46,
+      "reward": 1544.29,
+      "lifted": true,
+      "success": true,
+      "distance_rounded_m": 0.014
+    },
+    {
+      "episode": 6,
+      "seed": 47,
+      "reward": 1563.02,
+      "lifted": true,
+      "success": true,
+      "distance_rounded_m": 0.008
+    },
+    {
+      "episode": 7,
+      "seed": 48,
+      "reward": 1435.6,
+      "lifted": true,
+      "success": true,
+      "distance_rounded_m": 0.02
+    },
+    {
+      "episode": 8,
+      "seed": 49,
+      "reward": 1182.59,
+      "lifted": true,
+      "success": false,
+      "distance_rounded_m": 0.089
+    },
+    {
+      "episode": 9,
+      "seed": 50,
+      "reward": 1493.68,
+      "lifted": true,
+      "success": true,
+      "distance_rounded_m": 0.015
+    },
+    {
+      "episode": 10,
+      "seed": 51,
+      "reward": 1530.65,
+      "lifted": true,
+      "success": true,
+      "distance_rounded_m": 0.014
+    }
+  ]
+}

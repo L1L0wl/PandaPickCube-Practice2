@@ -1,0 +1,13 @@
+{
+  "name": "baseline",
+  "command": "python3 train.py --exp_name baseline",
+  "patch": "",
+  "started": "2026-12-21T23:48:28+03:00",
+  "finished": "2026-12-22T01:30:04+03:00",
+  "last_iteration": 1000,
+  "mean_reward": 1425.4715576171875,
+  "seconds": 6079,
+  "checkpoint": "logs/baseline/model_1000.pt",
+  "checkpoint_sha256": "4810890e63b80226ee128ed77212005269b5cd2a1b9c583b0c44b22dd61409fd",
+  "train_sha256": "d131ea352507403e2eb33cd0d630ee597b899fca6686d9b0e12ee4b5bae78205"
+}

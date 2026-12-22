@@ -1,0 +1,13 @@
+{
+  "name": "qpos_strong",
+  "command": "python3 train.py --exp_name qpos_strong",
+  "patch": "env_cfg.reward_config.scales.robot_target_qpos = 30.0",
+  "started": "2026-12-22T15:20:26+03:00",
+  "finished": "2026-12-22T16:38:44+03:00",
+  "last_iteration": 1000,
+  "mean_reward": 4532.97802734375,
+  "seconds": 4683,
+  "checkpoint": "logs/qpos_strong/model_1000.pt",
+  "checkpoint_sha256": "a7e04f33e385dbe4d640f067a827d046ac43b7441b88e9c134085e58dc1693f2",
+  "train_sha256": "f650f926168984e67560d16c75c9a28aebe61ca4bd9dc26efd775e32e7d7cfac"
+}

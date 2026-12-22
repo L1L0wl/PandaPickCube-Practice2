@@ -1,0 +1,13 @@
+{
+  "name": "box_target_strong",
+  "command": "python3 train.py --exp_name box_target_strong",
+  "patch": "env_cfg.reward_config.scales.box_target = 40.0",
+  "started": "2026-12-22T13:32:17+03:00",
+  "finished": "2026-12-22T15:15:48+03:00",
+  "last_iteration": 1000,
+  "mean_reward": 3836.110595703125,
+  "seconds": 6194,
+  "checkpoint": "logs/box_target_strong/model_1000.pt",
+  "checkpoint_sha256": "160593e5e044f070e92f6a5544b8de2011930aefdab00e215cec38d9d1729180",
+  "train_sha256": "101067a69756270702a38cbbc53396024322c2c051c325c10a7e76f21c6b081f"
+}
